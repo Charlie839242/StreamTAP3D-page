@@ -138,6 +138,10 @@ strong { font-weight: 600; }
 }
 .clip-media video { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
 .clip-media.is-live { aspect-ratio: 1232 / 958; }
+
+.overview { margin-bottom: 2.6rem; }
+.overview-media { aspect-ratio: 16 / 9; max-width: 1000px; margin: 0 auto; background: #000; }
+.overview-media video { background: #000; }
 /* 4:3 grid video: cap its width so it doesn't fill the whole screen. */
 .player-live { max-width: calc(900px + 2 * (var(--peek) + var(--peek-gap))); margin-inline: auto; }
 
