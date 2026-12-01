@@ -1,0 +1,345 @@
+/* ==========================================================================
+   StreamTAP3D project page
+   Minimal academic layout: single column, centered sections, neutral palette.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+:root {
+    --bg: #ffffff;
+    --surface: #f7f8fa;
+    --border: #e2e6eb;
+    --border-strong: #cfd5dd;
+    --text: #14181d;
+    --text-soft: #43505f;
+    --text-muted: #6b7684;
+    --accent: #0e7fa6;          /* matches the teal used in the paper figures */
+    --accent-soft: #e8f5fa;
+
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+    --content: 900px;
+    --content-wide: 1160px;
+    --radius: 6px;
+}
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------------------------------------------------------- Layout */
+
+.container { max-width: var(--content); margin: 0 auto; padding: 0 24px; }
+.container-wide { max-width: var(--content-wide); }
+
+.section { padding: 56px 0; border-top: 1px solid var(--border); }
+.section-alt { background: var(--surface); }
+
+/* ------------------------------------------------------------ Typography */
+
+h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+}
+h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 1.25rem; }
+h1 .method-name { font-style: italic; color: var(--accent); }
+h2 { font-size: 1.6rem; text-align: center; margin-bottom: 0.85rem; }
+h3 { font-family: var(--font-sans); font-size: 1.02rem; font-weight: 600; letter-spacing: 0; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+strong { font-weight: 600; }
+
+.section-intro {
+    max-width: 760px;
+    margin: 0 auto 1.75rem;
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 1rem;
+}
+
+.body-copy { max-width: 780px; margin: 0 auto; color: var(--text-soft); text-align: justify; hyphens: auto; }
+
+.footnote {
+    max-width: 780px;
+    margin: 1.1rem auto 0;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* ------------------------------------------------------------------ Hero */
+
+.hero { padding: 64px 0 48px; text-align: center; }
+
+.authors { font-size: 1.08rem; margin-bottom: 0.4rem; }
+.authors a { color: var(--text); }
+.authors a:hover { color: var(--accent); }
+.authors span { white-space: nowrap; }
+.authors sup, .affiliations sup, .author-notes sup { color: var(--text-muted); font-size: 0.7em; }
+
+.affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.4rem; color: var(--text-soft); font-size: 0.98rem; margin-bottom: 0.4rem; }
+
+.author-notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.1rem 1.2rem; color: var(--text-muted); font-size: 0.86rem; margin-bottom: 1.6rem; }
+
+.button-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 2rem; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--text);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background 0.15s ease;
+}
+.icon { width: 1em; height: 1em; flex: none; vertical-align: -0.125em; }
+
+.btn:hover { background: var(--accent); text-decoration: none; }
+
+.btn-soon { background: var(--text-muted); cursor: default; }
+.btn-soon:hover { background: var(--text-muted); }
+.btn-soon small { font-size: 0.72em; font-weight: 400; opacity: 0.85; }
+
+.highlights { max-width: 780px; margin: 0 auto 2.2rem; }
+.highlight {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    text-align: left;
+    color: var(--text-soft);
+    font-size: 0.98rem;
+}
+
+/* ----------------------------------------------------------------- Clips */
+
+.clip-media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #fff;
+    border: 1px solid var(--border);
+}
+.clip-media video { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.clip-media.is-live { aspect-ratio: 1232 / 958; }
+/* 4:3 grid video: cap its width so it doesn't fill the whole screen. */
+.player-live { max-width: calc(900px + 2 * (var(--peek) + var(--peek-gap))); margin-inline: auto; }
+
+.col-heads {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0 0 8px;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* ----------------------------------------------------------------- Speed */
+
+.speed {
+    position: absolute;
+    right: 8px;
+    z-index: 2;
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 999px;
+    background: rgba(20, 24, 29, 0.62);
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+.speed-top { top: 8px; }
+
+/* Visible on hover/focus, whenever a non-default speed is active, and always on touch screens. */
+.clip-media:hover .speed,
+.speed:focus-within,
+.speed.is-changed { opacity: 1; }
+@media (hover: none) { .speed { opacity: 1; } }
+
+.speed button {
+    border: none;
+    border-radius: 999px;
+    padding: 2px 9px;
+    background: transparent;
+    color: #fff;
+    font: 600 0.75rem/1.5 var(--font-sans);
+    cursor: pointer;
+}
+.speed button:hover { background: rgba(255, 255, 255, 0.18); }
+.speed button[aria-pressed="true"] { background: #fff; color: var(--text); }
+
+/* ---------------------------------------------------------------- Player */
+
+/* Video in the middle, prev/next peek panels on both sides (added by site.js). */
+.player { --peek: clamp(96px, 10vw, 140px); --peek-gap: 14px; }
+.player-stage {
+    display: grid;
+    grid-template-columns: var(--peek) minmax(0, 1fr) var(--peek);
+    gap: var(--peek-gap);
+}
+.player-media { aspect-ratio: 960 / 654; }
+.player-thumbs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+}
+.player-thumbs.is-5col { grid-template-columns: repeat(5, 1fr); }
+.player-thumbs.is-2col { grid-template-columns: repeat(2, minmax(0, 260px)); justify-content: center; }
+/* Column labels line up with the video only, not the peek panels. */
+.player > .col-heads { margin-inline: calc(var(--peek) + var(--peek-gap)); }
+.thumb {
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    color: var(--text-soft);
+    opacity: 0.7;
+    transition: opacity 0.15s, border-color 0.15s;
+}
+.thumb:hover { opacity: 1; }
+.thumb.is-active { opacity: 1; border-color: var(--accent); }
+.thumb img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px 4px 0 0; }
+.thumb span { display: block; padding: 4px 6px; font-size: 0.8rem; line-height: 1.3; }
+.thumb em { font-style: normal; color: var(--text-muted); margin-left: 4px; }
+
+.peek {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #e9ecf0;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+.peek img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+    transition: opacity 0.3s, transform 0.45s ease;
+}
+/* Each panel shows the edge of the neighbouring clip that faces the main video. */
+.peek-prev img {
+    object-position: right center;
+    -webkit-mask-image: linear-gradient(90deg, #000 15%, #000 45%, transparent);
+    mask-image: linear-gradient(90deg, #000 15%, #000 45%, transparent);
+}
+.peek-next img {
+    object-position: left center;
+    -webkit-mask-image: linear-gradient(-90deg, #000 15%, #000 45%, transparent);
+    mask-image: linear-gradient(-90deg, #000 15%, #000 45%, transparent);
+}
+.peek::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.peek-prev::before { background: linear-gradient(90deg, rgba(20, 22, 29, 0.5), rgba(20, 22, 29, 0.18) 65%, rgba(20, 22, 29, 0.08)); }
+.peek-next::before { background: linear-gradient(-90deg, rgba(20, 22, 29, 0.5), rgba(20, 22, 29, 0.18) 65%, rgba(20, 22, 29, 0.08)); }
+.peek-content {
+    position: absolute; z-index: 2;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.peek-arrow {
+    width: 44px; height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--text);
+    box-shadow: 0 6px 24px rgba(20, 22, 29, 0.18);
+    transition: background 0.15s, color 0.15s;
+}
+.peek-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.peek-prev .peek-arrow svg { transform: rotate(180deg); }
+.peek-copy { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; text-shadow: 0 1px 8px rgba(20, 22, 29, 0.9); }
+.peek-kicker { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.peek-name { max-width: calc(var(--peek) - 16px); overflow: hidden; font-size: 0.8rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.peek:hover img { opacity: 1; transform: scale(1.05); }
+.peek:hover .peek-arrow { background: var(--accent); color: #fff; }
+.peek:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* --------------------------------------------------------------- Figures */
+
+.paper-fig { margin: 0 auto; }
+.paper-fig img { display: block; width: 100%; border-radius: var(--radius); background: #fff; }
+.paper-fig figcaption {
+    max-width: 860px;
+    margin: 14px auto 0;
+    font-size: 0.92rem;
+    color: var(--text-soft);
+    text-align: justify;
+}
+
+/* ---------------------------------------------------------------- BibTeX */
+
+.citation {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    overflow-x: auto;
+}
+.citation pre { font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.55; color: var(--text); }
+.copy-btn {
+    position: absolute; top: 10px; right: 10px;
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    border-radius: 4px;
+    padding: 4px 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+.copy-btn:hover { color: var(--accent); }
+
+/* ------------------------------------------------------------ Responsive */
+
+@media (max-width: 760px) {
+    body { font-size: 16px; }
+    h1 { font-size: 1.75rem; }
+    /* Peek panels shrink to arrow-only strips; the stage bleeds into the page padding. */
+    .player { --peek: 32px; --peek-gap: 6px; }
+    .player-stage { margin: 0 -16px; }
+    .player > .col-heads { margin: 0 calc(var(--peek) + var(--peek-gap) - 16px) 6px; }
+    .peek-copy { display: none; }
+    .peek-arrow { width: 28px; height: 28px; }
+    .peek-arrow svg { width: 14px; height: 14px; }
+    .player-thumbs,
+    .player-thumbs.is-5col {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 31%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+    }
+    .player-thumbs::-webkit-scrollbar { display: none; }
+    .thumb { scroll-snap-align: start; }
+}
